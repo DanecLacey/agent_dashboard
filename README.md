@@ -18,7 +18,7 @@ the UI all share a single source of truth.
 ## Requirements
 
 - Linux (sessions are found by reading `/proc`)
-- Python >= 3.9 for the UI and API, with `pip install -r requirements.txt`
+- Python >= 3.9 with the packages in `requirements.txt`, for the UI and API
   (`agent_logger.py` and `dashboard_log.py` need only the standard library and
   run on Python >= 3.6)
 - `tmux`, for `start_dashboard.sh`
@@ -28,13 +28,25 @@ the UI all share a single source of truth.
 
 ## Quick start
 
+Install the packages into a virtualenv. Build it with a Python >= 3.9; on
+many clusters the system `python3` is older, so use a newer one from an
+environment module, conda or your package manager (`python3.12 --version`):
+
 ```bash
 git clone <this repo> ~/dashboard
 cd ~/dashboard
-pip install -r requirements.txt
-python3 database.py          # create the DB (dashboard.db, next to the code)
-./start_dashboard.sh         # UI, API and session discovery in one tmux session
+python3.12 -m venv ~/venvs/dashboard                         # any Python >= 3.9
+~/venvs/dashboard/bin/python -m pip install -r requirements.txt
+DASHBOARD_SETUP='source ~/venvs/dashboard/bin/activate' ./start_dashboard.sh
 ```
+
+`start_dashboard.sh` creates the DB (`dashboard.db`, next to the code) and
+starts the UI, the API and session discovery in one tmux session.
+
+Always install with `<python> -m pip` for the Python that will run the
+dashboard. A bare `pip` may belong to a different Python, and installing into
+your user site (`pip install --user`) can upgrade packages that other tools
+depend on.
 
 The UI listens on `127.0.0.1:8501`. From your workstation:
 
@@ -44,18 +56,14 @@ ssh -N -L 8501:localhost:8501 <dashboard-host>   # then open http://localhost:85
 
 `./start_dashboard.sh stop` stops everything.
 
-Each tmux pane is a login shell that runs `python3`. If that `python3` lacks
-the requirements (they live in a virtualenv, a conda env, or an environment
-module), say how to get the right one with `DASHBOARD_SETUP`. It runs first in
-every pane:
+Each tmux pane is a login shell that runs `python3`. `DASHBOARD_SETUP` runs
+first in every pane and says where the right `python3` comes from: a
+virtualenv as above, a conda env, or an environment module that already has the
+packages (`DASHBOARD_SETUP='module load <python-module>'`). If the system
+`python3` already has everything, leave it unset.
 
-```bash
-DASHBOARD_SETUP='source ~/venvs/dashboard/bin/activate' ./start_dashboard.sh
-DASHBOARD_SETUP='module load python' ./start_dashboard.sh
-```
-
-The launcher checks the requirements in that same environment before starting
-and exits with an error if they are missing. Every `DASHBOARD_*` variable set
+The launcher checks that environment before starting. If the Python is too old
+or a package is missing, it exits and names the interpreter and the problem. Every `DASHBOARD_*` variable set
 when you run it is passed into the panes, even if a tmux server was already
 running.
 

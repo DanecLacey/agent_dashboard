@@ -30,14 +30,33 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
     exit 0
 fi
 
-# Check, in the same environment the panes get, that python3 has the requirements.
-if ! bash -lc "$SETUP
-  python3 -c 'import streamlit, uvicorn, fastapi, pandas, requests'" >/dev/null 2>&1; then
-    echo "error: python3 in a login shell cannot import the dashboard requirements" >&2
-    echo "       (streamlit, uvicorn, fastapi, pandas, requests)." >&2
-    echo "Install them with 'python3 -m pip install -r requirements.txt' for that python3," >&2
-    echo "or set DASHBOARD_SETUP to the command that provides a suitable python3, e.g." >&2
-    echo "  DASHBOARD_SETUP='source ~/venvs/dashboard/bin/activate' $0" >&2
+# Check, in the same environment the panes get, that python3 can run the UI and API.
+if ! problem=$(bash -lc "$SETUP
+python3 - <<'PY'
+import sys
+if sys.version_info < (3, 9):
+    sys.exit('%s is Python %s; the UI and API need Python >= 3.9' % (sys.executable, sys.version.split()[0]))
+missing = []
+for mod in ('streamlit', 'uvicorn', 'fastapi', 'pandas', 'requests'):
+    try:
+        __import__(mod)
+    except Exception as e:
+        missing.append('%s (%s)' % (mod, e))
+if missing:
+    sys.exit('%s cannot import: %s' % (sys.executable, '; '.join(missing)))
+PY" 2>&1 >/dev/null); then
+    cat >&2 <<EOF
+error: the dashboard panes cannot run the UI and API:
+  $(printf '%s\n' "$problem" | tail -n 1)
+
+The panes run 'python3' in a login shell (after DASHBOARD_SETUP, if set).
+Give them a Python >= 3.9 that has the requirements. With a virtualenv:
+  <python3.9+> -m venv ~/venvs/dashboard
+  ~/venvs/dashboard/bin/python -m pip install -r requirements.txt
+  DASHBOARD_SETUP='source ~/venvs/dashboard/bin/activate' $0
+Or, if an environment module provides a suitable Python and packages:
+  DASHBOARD_SETUP='module load <python-module>' $0
+EOF
     exit 1
 fi
 
