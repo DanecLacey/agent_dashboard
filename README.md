@@ -42,9 +42,22 @@ The UI listens on `127.0.0.1:8501`. From your workstation:
 ssh -N -L 8501:localhost:8501 <dashboard-host>   # then open http://localhost:8501
 ```
 
-`./start_dashboard.sh stop` stops everything. The tmux panes run login shells,
-so put anything needed to get the right `python3` on your `PATH` (a
-`module load`, a virtualenv activation) in your shell startup files.
+`./start_dashboard.sh stop` stops everything.
+
+Each tmux pane is a login shell that runs `python3`. If that `python3` lacks
+the requirements (they live in a virtualenv, a conda env, or an environment
+module), say how to get the right one with `DASHBOARD_SETUP`. It runs first in
+every pane:
+
+```bash
+DASHBOARD_SETUP='source ~/venvs/dashboard/bin/activate' ./start_dashboard.sh
+DASHBOARD_SETUP='module load python' ./start_dashboard.sh
+```
+
+The launcher checks the requirements in that same environment before starting
+and exits with an error if they are missing. Every `DASHBOARD_*` variable set
+when you run it is passed into the panes, even if a tmux server was already
+running.
 
 To see the dashboard move without real agents: `python3 demo_agents.py`, or
 `python3 mock_agent.py` for one agent's full lifecycle.
@@ -103,6 +116,7 @@ All settings are environment variables:
 | `DASHBOARD_API_PORT` | `8502` | HTTP API port |
 | `DASHBOARD_API_BIND` | `127.0.0.1` | HTTP API bind address |
 | `DASHBOARD_API_TOKEN` | (none) | Required to bind beyond localhost; clients send it as `X-Dashboard-Token` |
+| `DASHBOARD_SETUP` | (none) | Shell command run first in every pane, to provide a suitable `python3` (`start_dashboard.sh`) |
 | `PORT` | `8501` | UI port (`start_dashboard.sh`) |
 | `SESSION` | `agent-dashboard` | tmux session name (`start_dashboard.sh`) |
 | `DISCOVER_INTERVAL` | `60` | Seconds between discovery scans (`start_dashboard.sh`) |
