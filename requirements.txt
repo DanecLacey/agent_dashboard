@@ -1,0 +1,12 @@
+# Dashboard UI and HTTP API (Python >= 3.9).
+# agent_logger.py and dashboard_log.py need only the standard library (Python >= 3.6).
+fastapi>=0.100
+uvicorn>=0.23
+pydantic>=2
+streamlit>=1.36
+pandas>=2.0
+requests>=2.28
+
+# Tests
+pytest>=7
+httpx>=0.24
