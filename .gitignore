@@ -1,0 +1,9 @@
+# Local dashboard data (live DB and the test suite's DB)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python bytecode
+__pycache__/
+*.pyc
