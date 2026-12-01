@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start (or attach to) the dashboard in a persistent tmux session.
-#   ./start_dashboard.sh            # start on port 8501
+#   ./start_dashboard.sh            # start on port 8641
 #   PORT=8642 ./start_dashboard.sh
 #   ./start_dashboard.sh stop
 #
@@ -11,7 +11,7 @@
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SESSION="${SESSION:-agent-dashboard}"
-PORT="${PORT:-8501}"
+PORT="${PORT:-8641}"
 SETUP="${DASHBOARD_SETUP:-}"
 
 # Panes get their environment from the tmux server, which may predate this

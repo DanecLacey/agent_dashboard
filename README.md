@@ -48,10 +48,10 @@ dashboard. A bare `pip` may belong to a different Python, and installing into
 your user site (`pip install --user`) can upgrade packages that other tools
 depend on.
 
-The UI listens on `127.0.0.1:8501`. From your workstation:
+The UI listens on `127.0.0.1:8641`. From your workstation:
 
 ```bash
-ssh -N -L 8501:localhost:8501 <dashboard-host>   # then open http://localhost:8501
+ssh -N -L 8641:localhost:8641 <dashboard-host>   # then open http://localhost:8641
 ```
 
 `./start_dashboard.sh stop` stops everything.
@@ -125,7 +125,7 @@ All settings are environment variables:
 | `DASHBOARD_API_BIND` | `127.0.0.1` | HTTP API bind address |
 | `DASHBOARD_API_TOKEN` | (none) | Required to bind beyond localhost; clients send it as `X-Dashboard-Token` |
 | `DASHBOARD_SETUP` | (none) | Shell command run first in every pane, to provide a suitable `python3` (`start_dashboard.sh`) |
-| `PORT` | `8501` | UI port (`start_dashboard.sh`) |
+| `PORT` | `8641` | UI port (`start_dashboard.sh`) |
 | `SESSION` | `agent-dashboard` | tmux session name (`start_dashboard.sh`) |
 | `DISCOVER_INTERVAL` | `60` | Seconds between discovery scans (`start_dashboard.sh`) |
 
