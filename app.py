@@ -1,7 +1,7 @@
 """
 app.py - Streamlit dashboard for Claude agents running on one or more hosts.
 
-    streamlit run app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true
+    python3 -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true
 """
 import os
 import subprocess

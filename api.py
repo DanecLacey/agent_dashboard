@@ -2,7 +2,7 @@
 api.py - thin HTTP facade over the dashboard DB, for external tools and mock
 agents that can't import agent_logger or call the CLI directly.
 
-    uvicorn api:app --host 127.0.0.1 --port 8502
+    python3 -m uvicorn api:app --host 127.0.0.1 --port 8502
 
 (start_dashboard.sh runs this in its own tmux pane.)
 

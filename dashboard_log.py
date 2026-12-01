@@ -5,9 +5,10 @@ dashboard_log.py - CLI for Claude agents to report to the agent dashboard.
     python3 path/to/dashboard/dashboard_log.py <command> ...
 
 Commands:
+    identify NAME                 set your display name on the dashboard
     status STATUS [TASK]          running|idle|waiting|awaiting_input (+"what you're on")
     task NAME [--topic T] [--total N] [--msg M]   register a task you start
-    progress [--pct P] [--done N] [--msg M]       update your current task
+    progress [--pct P] [--done N] [--add N] [--total N] [--msg M]   update your current task
     done [--msg M]                mark current task completed
     fail [--error E]              mark current task failed
     note TEXT [--level info|warning|error]        one-line history entry

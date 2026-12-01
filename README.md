@@ -157,8 +157,11 @@ python3 database.py --prune 30   # delete history/progress older than 30 days
 
 ## Tests
 
+With the Python that has the requirements (pytest and httpx are in
+`requirements.txt`):
+
 ```bash
-python3 -m pytest tests
+~/venvs/dashboard/bin/python -m pytest tests
 ```
 
 The suite uses its own throwaway DB (`.test_dashboard.db`) and never touches
